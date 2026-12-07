@@ -5,27 +5,16 @@ import { FadeIn } from '../animations/FadeIn';
 import antigravityLogo from '../../assets/google-antigravity.svg';
 
 /* ------------------------------------------------------------------ */
-/* Artwork. Drawn as simple SVG marks; swap for official logo files   */
-/* by replacing the <svg> bodies (or return an <img> from `art`).     */
+/* Artwork: official Claude Code and Google Antigravity marks.        */
 /* ------------------------------------------------------------------ */
 
+// Claude Code mascot (also saved as src/assets/claude-code.svg). Even-odd fill leaves the eyes as
+// real cut-outs, so they stay see-through on every extruded layer.
+const CLAUDE_CODE_PATH = 'M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z';
+
 const ClaudeCodeArt = () => (
-  <svg viewBox="0 0 120 100" className="w-full h-full" aria-hidden>
-    {/* body, arms, legs */}
-    <g fill="#d97757">
-      <rect x="20" y="12" width="80" height="50" rx="4" />
-      <rect x="4" y="34" width="16" height="14" rx="3" />
-      <rect x="100" y="34" width="16" height="14" rx="3" />
-      <rect x="30" y="62" width="10" height="24" rx="2" />
-      <rect x="46" y="62" width="10" height="24" rx="2" />
-      <rect x="64" y="62" width="10" height="24" rx="2" />
-      <rect x="80" y="62" width="10" height="24" rx="2" />
-    </g>
-    {/* eyes */}
-    <g fill="#2a1409">
-      <rect x="38" y="30" width="9" height="16" rx="2" />
-      <rect x="73" y="30" width="9" height="16" rx="2" />
-    </g>
+  <svg viewBox="0 3 24 18" className="w-full h-full" aria-hidden>
+    <path d={CLAUDE_CODE_PATH} fill="#D97757" fillRule="evenodd" clipRule="evenodd" />
   </svg>
 );
 
