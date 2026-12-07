@@ -2,6 +2,7 @@ import { ReactNode, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { Sparkles } from 'lucide-react';
 import { FadeIn } from '../animations/FadeIn';
+import antigravityLogo from '../../assets/google-antigravity.svg';
 
 /* ------------------------------------------------------------------ */
 /* Artwork. Drawn as simple SVG marks; swap for official logo files   */
@@ -28,20 +29,17 @@ const ClaudeCodeArt = () => (
   </svg>
 );
 
-const AntigravityArt = () => (
-  <svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden>
-    <defs>
-      <linearGradient id="ag-grad" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stopColor="#3b82f6" />
-        <stop offset=".35" stopColor="#8b5cf6" />
-        <stop offset=".65" stopColor="#ef4444" />
-        <stop offset="1" stopColor="#fbbf24" />
-      </linearGradient>
-    </defs>
-    <path d="M14 90 L41 22 Q50 2 59 22 L86 90" fill="none" stroke="url(#ag-grad)" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M36 66 H64" fill="none" stroke="url(#ag-grad)" strokeWidth="11" strokeLinecap="round" />
+// Official Google Antigravity icon (src/assets/google-antigravity.svg) is the front face.
+// Its viewBox is 180x180 with the glyph occupying roughly x:22-158, y:28-153.
+const AG_PATH = 'M144.248 149.062C151.748 154.688 162.998 150.938 152.685 140.625C121.748 110.625 128.31 28.125 89.8727 28.125C51.4352 28.125 57.9977 110.625 27.0602 140.625C15.8102 151.875 27.9977 154.688 35.4977 149.062C64.5602 129.375 62.6852 94.6875 89.8727 94.6875C117.06 94.6875 115.185 129.375 144.248 149.062Z';
+
+/** Flat silhouette used for the extruded depth layers behind the full-colour face. */
+const AntigravitySide = () => (
+  <svg viewBox="0 0 180 180" className="w-full h-full" aria-hidden>
+    <path d={AG_PATH} fill="#3186FF" />
   </svg>
 );
+const AntigravityFace = () => <img src={antigravityLogo} alt="Google Antigravity" className="w-full h-full" draggable={false} />;
 
 /* ------------------------------------------------------------------ */
 /* Layered 3D extrusion: the same art stacked along Z.                */
@@ -50,7 +48,7 @@ const AntigravityArt = () => (
 const LAYERS = 16;
 const GAP = 3; // px between layers => 45px of depth
 
-const Extruded = ({ children }: { children: ReactNode }) => (
+const Extruded = ({ children, front: frontFace }: { children: ReactNode; front?: ReactNode }) => (
   <div className="absolute inset-0" style={{ transformStyle: 'preserve-3d' }}>
     {Array.from({ length: LAYERS }).map((_, i) => {
       const front = i === LAYERS - 1;
@@ -60,10 +58,10 @@ const Extruded = ({ children }: { children: ReactNode }) => (
           className="absolute inset-0"
           style={{
             transform: `translateZ(${(i - LAYERS / 2) * GAP}px)`,
-            filter: front ? 'drop-shadow(0 0 18px rgba(255,107,26,.35))' : `brightness(${0.35 + (i / LAYERS) * 0.4})`,
+            filter: front ? 'drop-shadow(0 0 18px rgba(255,107,26,.35))' : `brightness(${0.3 + (i / LAYERS) * 0.35})`,
           }}
         >
-          {children}
+          {front && frontFace ? frontFace : children}
         </div>
       );
     })}
@@ -75,6 +73,7 @@ interface Tool {
   by: string;
   blurb: string;
   art: ReactNode;
+  face?: ReactNode; // optional full-colour front layer
   tilt: { x: number; y: number }; // resting tilt in degrees
   glow: string;
 }
@@ -92,7 +91,8 @@ const TOOLS: Tool[] = [
     name: 'Google Antigravity',
     by: 'Google',
     blurb: 'Agent-first IDE where autonomous agents plan, write and verify code across editor, terminal and browser.',
-    art: <AntigravityArt />,
+    art: <AntigravitySide />,
+    face: <AntigravityFace />,
     tilt: { x: 10, y: 22 },
     glow: 'rgba(139,92,246,.4)',
   },
@@ -137,7 +137,7 @@ const ToolCard = ({ tool, index }: { tool: Tool; index: number }) => {
               animate={{ y: [0, -14, 0] }}
               transition={{ duration: 5 + index, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <Extruded>{tool.art}</Extruded>
+              <Extruded front={tool.face}>{tool.art}</Extruded>
             </motion.div>
           </motion.div>
           {/* floor shadow */}
