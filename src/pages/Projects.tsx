@@ -61,7 +61,7 @@ export const Projects = () => {
                     id={`projects-filter-${tag}`}
                     onClick={() => setFilter(tag)}
                     className={`px-4 py-2 rounded-lg text-xs font-semibold capitalize transition-all duration-300 flex items-center gap-2 ${filter === tag
-                      ? 'bg-brand-primary text-[#050816] shadow-lg shadow-brand-primary/20'
+                      ? 'bg-brand-primary text-[#0a0604] shadow-lg shadow-brand-primary/20'
                       : 'text-text-muted hover:text-white hover:bg-white/5'
                       }`}
                   >

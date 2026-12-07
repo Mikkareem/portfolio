@@ -50,8 +50,8 @@ export const HeroSection = () => {
   return (
     <div className="lg:col-span-7 flex flex-col justify-center">
       <FadeIn direction="up" delay={0.15}>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#38bdf8] text-xs font-medium mb-6 w-fit select-none">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-pulse"></span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[#ff6b1a] text-xs font-medium mb-6 w-fit select-none">
+          <span className="w-2 h-2 rounded-full bg-[#ff6b1a] pulse-ring"></span>
           Available for new projects
         </div>
       </FadeIn>
@@ -64,7 +64,7 @@ export const HeroSection = () => {
               Kareem
             </span>
           </h1>
-          <div className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#38bdf8]/10 border border-[#38bdf8]/20 text-[#38bdf8] text-xs font-mono font-bold uppercase tracking-wider w-fit select-none">
+          <div className="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#ff6b1a]/10 border border-[#ff6b1a]/20 text-[#ff6b1a] text-xs font-mono font-bold uppercase tracking-wider w-fit select-none">
             {profile.title}
           </div>
         </div>
@@ -72,7 +72,7 @@ export const HeroSection = () => {
 
       <FadeIn direction="up" delay={0.35}>
         <div className="h-8 md:h-10">
-          <span className="text-xl sm:text-2xl md:text-3xl text-[#94a3b8] font-display font-semibold typing-cursor">
+          <span className="text-xl sm:text-2xl md:text-3xl text-[#b8a79a] font-display font-semibold typing-cursor">
             {currentText}
           </span>
         </div>
@@ -83,7 +83,7 @@ export const HeroSection = () => {
           <p className="text-lg sm:text-xl text-white font-medium leading-relaxed">
             {profile.tagline}
           </p>
-          <p className="text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#b8a79a] leading-relaxed">
             {profile.bio}
           </p>
         </div>
@@ -95,21 +95,21 @@ export const HeroSection = () => {
           <Link
             id="hero-cta-projects"
             to="/projects"
-            className="px-8 py-4 rounded-xl bg-[#38bdf8] text-[#050816] font-bold text-sm glow-blue hover:opacity-90 hover:scale-[1.02] active:scale-95 transition-all duration-300 shadow-lg shadow-[#38bdf8]/10"
+            className="btn-primary px-8 py-4 text-sm"
           >
             View Projects
           </Link>
           <Link
             id="hero-cta-blogs"
             to="/blogs"
-            className="px-8 py-4 rounded-xl glass font-bold text-sm border-white/20 hover:bg-white/5 hover:scale-[1.02] active:scale-95 transition-all duration-300"
+            className="px-8 py-4 rounded-full glass font-bold text-sm border-white/20 hover:bg-white/5 hover:border-[#ff6b1a]/50 hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
           >
             Read Articles
           </Link>
           <Link
             id="hero-cta-contact"
             to="/contact"
-            className="px-6 py-4 text-[#94a3b8] hover:text-white transition-all font-semibold text-sm"
+            className="px-6 py-4 text-[#b8a79a] hover:text-white transition-all font-semibold text-sm"
           >
             Contact Me
           </Link>

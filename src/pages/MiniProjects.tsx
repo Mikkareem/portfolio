@@ -36,7 +36,7 @@ export const MiniProjects = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-4 text-left">
             <FadeIn direction="up">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#c084fc] uppercase font-display">EXPERIMENTAL LAB</span>
+              <span className="text-xs font-mono font-bold tracking-widest text-[#ff8f4d] uppercase font-display">EXPERIMENTAL LAB</span>
               <h1 className="text-4xl font-display font-extrabold tracking-tight text-white sm:text-5xl">Mini <span className="text-gradient">Projects</span></h1>
             </FadeIn>
             <FadeIn direction="up" delay={0.15}>
@@ -57,8 +57,8 @@ export const MiniProjects = () => {
                       id={`filter-${tab}`}
                       onClick={() => setFilter(tab)}
                       className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all duration-300 flex items-center gap-1.5 ${filter === tab
-                        ? 'bg-[#38bdf8] text-[#050816] glow-blue'
-                        : 'text-[#94a3b8] hover:text-white'
+                        ? 'bg-[#ff6b1a] text-[#0a0604] glow-blue'
+                        : 'text-[#b8a79a] hover:text-white'
                         }`}
                     >
                       {tab !== 'all' && getPlatformIcon(tab)}

@@ -3,9 +3,20 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({mode}) => {
+  // `vite build --mode standalone` makes a folder that works when index.html is opened directly
+  // (file://, no server): relative base + a single JS/CSS bundle that scripts/inline-standalone.mjs
+  // then inlines into index.html. The normal build (GitHub Pages) is unchanged.
+  const standalone = mode === 'standalone';
   return {
-    base: '/portfolio/',
+    base: standalone ? './' : '/portfolio/',
+    build: standalone
+      ? {
+          outDir: 'dist-standalone',
+          cssCodeSplit: false,
+          rollupOptions: {output: {inlineDynamicImports: true}},
+        }
+      : undefined,
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

@@ -14,7 +14,7 @@ export class PortfolioRepository {
     return skillsData;
   }
 
-  getSkillsByCategory(category: 'Frontend' | 'Backend' | 'DevOps' | 'Mobile'): SkillGroup | undefined {
+  getSkillsByCategory(category: string): SkillGroup | undefined {
     return skillsData.find(group => group.category === category);
   }
 

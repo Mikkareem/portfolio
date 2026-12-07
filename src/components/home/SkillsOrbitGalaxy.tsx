@@ -17,12 +17,12 @@ export const SkillsOrbitGalaxy = ({ isMobile }: SkillsOrbitGalaxyProps) => {
   }, []);
 
   const gradientClass = selectedSkillIndex % 4 === 0
-    ? 'from-blue-500/25 via-purple-500/15 to-pink-500/25 border-blue-400/20 shadow-blue-500/10'
+    ? 'from-orange-500/25 via-amber-500/15 to-red-500/25 border-orange-400/20 shadow-orange-500/10'
     : selectedSkillIndex % 4 === 1
-      ? 'from-emerald-500/25 via-teal-500/15 to-cyan-500/25 border-emerald-400/20 shadow-emerald-500/10'
+      ? 'from-orange-500/25 via-amber-500/15 to-yellow-500/25 border-orange-400/20 shadow-orange-500/10'
       : selectedSkillIndex % 4 === 2
         ? 'from-orange-500/25 via-amber-500/15 to-red-500/25 border-orange-400/20 shadow-orange-500/10'
-        : 'from-indigo-500/25 via-violet-500/15 to-fuchsia-500/25 border-indigo-400/20 shadow-indigo-500/10';
+        : 'from-amber-500/25 via-amber-500/15 to-red-500/25 border-amber-400/20 shadow-amber-500/10';
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -35,9 +35,9 @@ export const SkillsOrbitGalaxy = ({ isMobile }: SkillsOrbitGalaxyProps) => {
         <div className={`absolute rounded-full border border-dashed border-white/5 animate-[spin_80s_linear_infinite_reverse] ${isMobile ? 'w-[290px] h-[290px]' : 'w-[420px] h-[420px]'}`} />
 
         {/* Central Sun Node */}
-        <div className={`absolute rounded-full bg-gradient-to-br from-[#38bdf8]/20 to-[#8b5cf6]/20 border border-white/20 flex flex-col items-center justify-center text-center shadow-2xl relative z-10 hover:border-[#38bdf8]/40 transition-all duration-500 glow-blue group cursor-pointer select-none backdrop-blur-md ${isMobile ? 'w-24 h-24' : 'w-36 h-36'}`}>
-          <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#38bdf8]/10 to-[#8b5cf6]/10 animate-[spin_10s_linear_infinite] opacity-50" />
-          <span className={`font-mono text-[#38bdf8] uppercase tracking-widest font-extrabold relative z-10 ${isMobile ? 'text-[7px]' : 'text-[10px]'}`}>IRSATH KAREEM</span>
+        <div className={`absolute rounded-full bg-gradient-to-br from-[#ff6b1a]/20 to-[#ffb020]/20 border border-white/20 flex flex-col items-center justify-center text-center shadow-2xl relative z-10 hover:border-[#ff6b1a]/40 transition-all duration-500 glow-blue group cursor-pointer select-none backdrop-blur-md ${isMobile ? 'w-24 h-24' : 'w-36 h-36'}`}>
+          <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#ff6b1a]/10 to-[#ffb020]/10 animate-[spin_10s_linear_infinite] opacity-50" />
+          <span className={`font-mono text-[#ff6b1a] uppercase tracking-widest font-extrabold relative z-10 ${isMobile ? 'text-[7px]' : 'text-[10px]'}`}>IRSATH KAREEM</span>
           <span className={`font-display font-black text-white tracking-wider relative z-10 uppercase mt-0.5 ${isMobile ? 'text-[10px]' : 'text-sm'}`}>TECH CORE</span>
           <div className="flex items-center gap-1 mt-0.5 relative z-10">
             <span className="w-1 h-1 rounded-full bg-green-500 animate-ping" />
@@ -60,20 +60,20 @@ export const SkillsOrbitGalaxy = ({ isMobile }: SkillsOrbitGalaxyProps) => {
               onClick={() => setSelectedSkillIndex(idx)}
               className={`absolute rounded-full border flex items-center justify-center transition-all duration-300 group ${isMobile ? 'w-14 h-14' : 'w-20 h-20'} ${isSelected
                 ? `bg-gradient-to-br scale-110 z-20 ${idx % 4 === 0
-                  ? 'from-blue-500/25 to-pink-500/25 border-blue-400 shadow-lg shadow-blue-500/30'
+                  ? 'from-orange-500/25 to-red-500/25 border-orange-400 shadow-lg shadow-orange-500/30'
                   : idx % 4 === 1
-                    ? 'from-emerald-500/25 to-cyan-500/25 border-emerald-400 shadow-lg shadow-emerald-500/30'
+                    ? 'from-orange-500/25 to-yellow-500/25 border-orange-400 shadow-lg shadow-orange-500/30'
                     : idx % 4 === 2
                       ? 'from-orange-500/25 to-red-500/25 border-orange-400 shadow-lg shadow-orange-500/30'
-                      : 'from-indigo-500/25 to-fuchsia-500/25 border-indigo-400 shadow-lg shadow-indigo-500/30'
+                      : 'from-amber-500/25 to-red-500/25 border-amber-400 shadow-lg shadow-amber-500/30'
                 }`
                 : `bg-black/80 border-white/10 hover:scale-[1.08] z-10 ${idx % 4 === 0
-                  ? 'hover:border-blue-400'
+                  ? 'hover:border-orange-400'
                   : idx % 4 === 1
-                    ? 'hover:border-emerald-400'
+                    ? 'hover:border-orange-400'
                     : idx % 4 === 2
                       ? 'hover:border-orange-400'
-                      : 'hover:border-indigo-400'
+                      : 'hover:border-amber-400'
                 }`
                 }`}
               style={{ left: `calc(50% + ${x}px - ${isMobile ? 28 : 40}px)`, top: `calc(50% + ${y}px - ${isMobile ? 28 : 40}px)` }}
@@ -136,7 +136,7 @@ export const SkillsOrbitGalaxy = ({ isMobile }: SkillsOrbitGalaxyProps) => {
                   )}
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono uppercase text-[#38bdf8] font-bold tracking-widest block">
+                  <span className="text-[10px] font-mono uppercase text-[#ff6b1a] font-bold tracking-widest block">
                     {orbitSkills[selectedSkillIndex].tag}
                   </span>
                   <h3 className="text-xl font-bold text-white tracking-wide">
@@ -146,7 +146,7 @@ export const SkillsOrbitGalaxy = ({ isMobile }: SkillsOrbitGalaxyProps) => {
               </div>
             </div>
 
-            <p className="text-sm text-[#94a3b8] leading-relaxed min-h-[64px]">
+            <p className="text-sm text-[#b8a79a] leading-relaxed min-h-[64px]">
               {orbitSkills[selectedSkillIndex].longDesc}
             </p>
 
@@ -154,7 +154,7 @@ export const SkillsOrbitGalaxy = ({ isMobile }: SkillsOrbitGalaxyProps) => {
               <span className="text-xs font-mono text-white/50 block">Associated Architecture &amp; Concepts</span>
               <div className="flex flex-wrap gap-2">
                 {orbitSkills[selectedSkillIndex].concepts.map(concept => (
-                  <span key={concept} className="text-xs px-2.5 py-1 rounded bg-[#050816]/60 border border-white/5 text-white/80">
+                  <span key={concept} className="text-xs px-2.5 py-1 rounded bg-[#0a0604]/60 border border-white/5 text-white/80">
                     {concept}
                   </span>
                 ))}
@@ -178,7 +178,7 @@ export const SkillsOrbitGalaxy = ({ isMobile }: SkillsOrbitGalaxyProps) => {
         </div>
 
         {/* Click instruction */}
-        <p className="text-center lg:text-left text-xs text-[#94a3b8]/60 font-mono">
+        <p className="text-center lg:text-left text-xs text-[#b8a79a]/60 font-mono">
           💡 Tip: Click on any hovering icon in the technology orbit to explore.
         </p>
       </div>

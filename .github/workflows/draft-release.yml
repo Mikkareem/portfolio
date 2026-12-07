@@ -1,0 +1,65 @@
+name: Draft Release (standalone app)
+
+# Run manually from the Actions tab (pick a branch). Builds a standalone copy of the app and attaches
+# it to a DRAFT release. Download the zip, unzip it, and double-click index.html — no server needed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to create releases
+
+concurrency:
+  group: draft-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  draft-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build standalone app
+        run: npm run build:standalone
+
+      - name: Package
+        id: pkg
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          NAME="portfolio-standalone-${SHORT_SHA}"
+          mv dist-standalone "$NAME"
+          zip -r "${NAME}.zip" "$NAME" > /dev/null
+          echo "zip=${NAME}.zip" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: preview-${{ github.run_number }}
+          ZIP: ${{ steps.pkg.outputs.zip }}
+          SHORT_SHA: ${{ steps.pkg.outputs.short_sha }}
+        run: |
+          cat > notes.md <<EOF
+          Standalone preview build of the portfolio from commit \`${SHORT_SHA}\` on \`${GITHUB_REF_NAME}\`.
+
+          ## How to view
+          1. Download \`${ZIP}\` below and unzip it.
+          2. Double-click \`index.html\` (it opens in your browser — no server or install needed).
+
+          Notes: an internet connection is needed for fonts and the remote demo videos/images.
+          EOF
+
+          gh release create "$TAG" "$ZIP" \
+            --draft \
+            --target "$GITHUB_SHA" \
+            --title "Preview #${{ github.run_number }} (${SHORT_SHA})" \
+            --notes-file notes.md
