@@ -1,5 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'motion/react';
+import { ScrollProgress, CursorGlow } from './components/animations/ScrollEffects';
+import { PageTransition } from './components/animations/PageTransition';
 import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
 import { InteractiveBackground } from './components/animations/InteractiveBackground';
@@ -30,28 +33,17 @@ function ScrollToTop() {
 // Module fallback loader
 const ModuleLoader = () => (
   <div className="min-h-screen bg-bg-base flex flex-col items-center justify-center font-mono space-y-4">
-    <div className="w-10 h-10 border-2 border-brand-primary border-t-transparent rounded-full animate-spin" />
-    <span className="text-xs text-text-muted">Loading System Module...</span>
+    <div className="w-10 h-10 border-2 border-brand-primary border-t-transparent rounded-full animate-spin shadow-[0_0_20px_rgba(255,107,26,.6)]" />
+    <span className="text-xs text-text-muted">Igniting…</span>
   </div>
 );
 
-export default function App() {
+function AnimatedRoutes() {
+  const location = useLocation();
   return (
-    <Router>
-      <ScrollToTop />
-      
-      {/* Dynamic Background Canvas (Constant, no flickering) */}
-      <InteractiveBackground />
-
-      <div className="relative min-h-screen text-white flex flex-col justify-between selection:bg-brand-primary/25 selection:text-brand-primary overflow-x-hidden w-full max-w-full">
-        
-        {/* Sticky Header Nav */}
-        <Navbar />
-
-        {/* Content Gateway */}
-        <main className="flex-grow">
-          <Suspense fallback={<ModuleLoader />}>
-            <Routes>
+    <AnimatePresence mode="wait">
+      <PageTransition key={location.pathname}>
+            <Routes location={location}>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/projects" element={<Projects />} />
@@ -65,6 +57,30 @@ export default function App() {
               {/* Fallback back to Home */}
               <Route path="*" element={<Home />} />
             </Routes>
+      </PageTransition>
+    </AnimatePresence>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <ScrollToTop />
+      
+      {/* Dynamic Background Canvas (Constant, no flickering) */}
+      <InteractiveBackground />
+      <ScrollProgress />
+      <CursorGlow />
+
+      <div className="relative min-h-screen text-white flex flex-col justify-between grain selection:bg-brand-primary/25 selection:text-brand-primary overflow-x-hidden w-full max-w-full">
+        
+        {/* Sticky Header Nav */}
+        <Navbar />
+
+        {/* Content Gateway */}
+        <main className="flex-grow">
+          <Suspense fallback={<ModuleLoader />}>
+            <AnimatedRoutes />
           </Suspense>
         </main>
 

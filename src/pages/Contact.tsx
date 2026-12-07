@@ -17,7 +17,7 @@ export const Contact = () => {
         {/* Header Segment */}
         <div className="max-w-3xl space-y-4">
           <FadeIn direction="up">
-            <span className="text-xs font-mono font-bold tracking-widest text-[#38bdf8] uppercase font-display">GET IN TOUCH</span>
+            <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b1a] uppercase font-display">GET IN TOUCH</span>
             <h1 className="text-4xl font-display font-extrabold tracking-tight text-white sm:text-5xl">Commence <span className="text-gradient">Dialogue</span></h1>
           </FadeIn>
           <FadeIn direction="up" delay={0.15}>
@@ -135,7 +135,7 @@ export const Contact = () => {
 
                 <div className="space-y-3 max-w-lg">
                   <h3 className="text-2xl sm:text-3xl font-display font-black text-white tracking-wide uppercase">START A CONVERSATION</h3>
-                  <p className="text-sm sm:text-base text-[#94a3b8] leading-relaxed font-sans">
+                  <p className="text-sm sm:text-base text-[#b8a79a] leading-relaxed font-sans">
                     I am always open to discussing new architectures, full stack developments, or sharing ideas. Click below to launch your email client.
                   </p>
                 </div>
@@ -143,7 +143,7 @@ export const Contact = () => {
                 <a
                   id="mailto-direct-cta"
                   href={`mailto:${profile.socials.email}`}
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#38bdf8] text-[#050816] font-bold rounded-2xl hover:opacity-90 hover:scale-[1.02] active:scale-95 transition-all duration-300 font-sans shadow-lg shadow-[#38bdf8]/20 glow-blue text-base tracking-wide uppercase"
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#ff6b1a] text-[#0a0604] font-bold rounded-2xl hover:opacity-90 hover:scale-[1.02] active:scale-95 transition-all duration-300 font-sans shadow-lg shadow-[#ff6b1a]/20 glow-blue text-base tracking-wide uppercase"
                 >
                   <Send className="w-5 h-5" />
                   <span>Write Email</span>

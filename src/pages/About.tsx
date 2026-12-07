@@ -72,7 +72,7 @@ export const About = () => {
         {/* Header segment */}
         <div className="max-w-3xl space-y-4">
           <FadeIn direction="up">
-            <span className="text-xs font-mono font-bold tracking-widest text-[#38bdf8] uppercase">GET TO KNOW ME</span>
+            <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b1a] uppercase">GET TO KNOW ME</span>
             <h1 className="text-4xl font-display font-extrabold tracking-tight text-white sm:text-5xl">About <span className="text-gradient">Mohamed Irsath Kareem</span></h1>
           </FadeIn>
           <FadeIn direction="up" delay={0.15}>
@@ -172,7 +172,7 @@ export const About = () => {
             <Link
               id="about-cta-get-in-touch"
               to="/contact"
-              className="flex items-center gap-2 px-6 py-3.5 bg-[#38bdf8] text-[#050816] font-bold rounded-xl hover:opacity-90 transition-all text-sm font-sans shrink-0 hover:scale-105 glow-blue"
+              className="flex items-center gap-2 px-6 py-3.5 bg-[#ff6b1a] text-[#0a0604] font-bold rounded-xl hover:opacity-90 transition-all text-sm font-sans shrink-0 hover:scale-105 glow-blue"
             >
               Start Conversation <ArrowRight className="w-4 h-4" />
             </Link>

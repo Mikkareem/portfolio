@@ -44,16 +44,16 @@ export const InteractiveBackground = () => {
         for (let i = 0; i < particleCount; i++) {
           const size = p.random(1.5, 4);
           const isPrimary = p.random() > 0.4;
-          const r = isPrimary ? 56 : 139;
-          const g = isPrimary ? 189 : 92;
-          const b = isPrimary ? 248 : 246;
+          const r = 255;
+          const g = isPrimary ? 107 : 176;
+          const b = isPrimary ? 26 : 32;
           const originalAlpha = p.random(90, 220);
 
           particles.push({
             x: p.random(p.width),
             y: p.random(p.height),
             vx: p.random(-0.4, 0.4),
-            vy: p.random(-0.4, 0.4),
+            vy: p.random(-0.55, -0.1),
             size,
             color: p.color(r, g, b, originalAlpha),
             originalAlpha
@@ -63,7 +63,7 @@ export const InteractiveBackground = () => {
 
       p.draw = () => {
         p.clear();
-        p.background(5, 8, 22); // Deep premium dark background #050816
+        p.background(5, 8, 22); // Deep premium dark background #0a0604
 
         // Draw connections and update positions
         for (let i = 0; i < particles.length; i++) {
@@ -75,7 +75,8 @@ export const InteractiveBackground = () => {
 
           // Boundary bounce
           if (pt1.x < 0 || pt1.x > p.width) pt1.vx *= -1;
-          if (pt1.y < 0 || pt1.y > p.height) pt1.vy *= -1;
+          if (pt1.y < -10) { pt1.y = p.height + 10; pt1.x = p.random(p.width); }
+          if (pt1.y > p.height + 20) pt1.vy *= -1;
 
           // Drawing particle
           p.noStroke();
@@ -129,7 +130,7 @@ export const InteractiveBackground = () => {
   }, []);
 
   return (
-    <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none -z-10 bg-[#050816]">
+    <div className="fixed inset-0 w-full h-full overflow-hidden pointer-events-none -z-10 bg-[#0a0604]">
       {/* Dynamic p5.js canvas container */}
       <div
         ref={containerRef}
@@ -138,8 +139,8 @@ export const InteractiveBackground = () => {
       />
       
       {/* Immersive UI Globs & Dot Pattern */}
-      <div className="absolute -top-[10%] -left-[10%] w-[600px] h-[600px] bg-[#38bdf8] opacity-10 blur-[120px] rounded-full" />
-      <div className="absolute -bottom-[10%] -right-[10%] w-[600px] h-[600px] bg-[#8b5cf6] opacity-10 blur-[120px] rounded-full" />
+      <div className="absolute -top-[10%] -left-[10%] w-[600px] h-[600px] bg-[#ff6b1a] opacity-20 blur-[140px] rounded-full animate-drift" />
+      <div className="absolute -bottom-[10%] -right-[10%] w-[600px] h-[600px] bg-[#ff4d00] opacity-15 blur-[140px] rounded-full animate-drift [animation-delay:-7s]" />
       <div className="absolute inset-0 dot-pattern opacity-70" />
     </div>
   );

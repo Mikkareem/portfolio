@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { portfolioRepository } from '../data/repositories/portfolioRepository';
 import { FadeIn } from '../components/animations/FadeIn';
+import { Marquee } from '../components/animations/ScrollEffects';
 
 // Extracted Sub-components
 import { HeroSection } from '../components/home/HeroSection';
@@ -30,7 +31,7 @@ export const Home = () => {
     <div id="home-page" className="relative min-h-screen pt-28 pb-16 overflow-hidden flex flex-col justify-center">
 
       {/* Visual glowing meshes */}
-      <div className="absolute top-1/4 right-1/4 w-[300px] sm:w-[450px] h-[300px] sm:h-[450px] bg-brand-primary/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/4 right-1/4 w-[300px] sm:w-[450px] h-[300px] sm:h-[450px] bg-brand-primary/15 rounded-full blur-[100px] pointer-events-none animate-drift" />
       <div className="absolute bottom-1/4 left-1/4 w-[350px] h-[350px] bg-brand-secondary/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
@@ -41,6 +42,11 @@ export const Home = () => {
           <TerminalSimulation />
         </div>
 
+        {/* Keyword ribbon */}
+        <div className="mt-16">
+          <Marquee items={['Android','Kotlin','Jetpack Compose','Kotlin Multiplatform','React','TypeScript','Backend','Open Source','Creative Coding']} />
+        </div>
+
         {/* Counter Statistics Section */}
         <StatsCounters />
 
@@ -49,7 +55,7 @@ export const Home = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
             <FadeIn direction="up">
               <div className="space-y-2">
-                <span className="text-xs font-mono font-bold tracking-widest text-[#38bdf8] uppercase">TECHNICAL STACK</span>
+                <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b1a] uppercase">TECHNICAL STACK</span>
                 <h2 className="text-3xl font-display font-bold text-white">Core <span className="text-gradient">Skills</span></h2>
               </div>
             </FadeIn>
@@ -57,12 +63,12 @@ export const Home = () => {
               <Link
                 id="view-all-skills-home"
                 to="/skills"
-                className="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#38bdf8] text-[#050816] hover:bg-[#38bdf8]/90 text-xs font-mono font-bold tracking-wider uppercase shadow-lg shadow-[#38bdf8]/20 hover:scale-[1.02] active:scale-95 transition-all duration-300 select-none"
+                className="group inline-flex items-center gap-2.5 btn-primary px-4 py-2.5 text-xs font-mono tracking-wider uppercase select-none"
               >
                 <span className="relative flex items-center gap-2">
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#050816] opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#050816]"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0a0604] opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0a0604]"></span>
                   </span>
                   Want Full Insights?
                 </span>
@@ -71,7 +77,7 @@ export const Home = () => {
             </FadeIn>
           </div>
           <FadeIn direction="up" delay={0.15}>
-            <p className="text-sm md:text-base text-[#94a3b8] leading-relaxed max-w-4xl font-sans">
+            <p className="text-sm md:text-base text-[#b8a79a] leading-relaxed max-w-4xl font-sans">
               A snapshot of the core technologies, programming languages, frameworks, and development tools I use to build performant, scalable, and user-focused applications with a focus on efficiency, maintainability, and high-quality software development.
             </p>
           </FadeIn>
@@ -87,7 +93,7 @@ export const Home = () => {
             <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
               <FadeIn direction="up">
                 <div className="space-y-2">
-                  <span className="text-xs font-mono font-bold tracking-widest text-[#38bdf8] uppercase">NOTABLE / FEATURED</span>
+                  <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b1a] uppercase">NOTABLE / FEATURED</span>
                   <h2 className="text-3xl font-display font-bold text-white">Major Projects</h2>
                 </div>
               </FadeIn>
@@ -96,12 +102,12 @@ export const Home = () => {
                 <Link
                   id="view-all-projects-home"
                   to="/projects"
-                  className="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#38bdf8] text-[#050816] hover:bg-[#38bdf8]/90 text-xs font-mono font-bold tracking-wider uppercase shadow-lg shadow-[#38bdf8]/20 hover:scale-[1.02] active:scale-95 transition-all duration-300 select-none"
+                  className="group inline-flex items-center gap-2.5 btn-primary px-4 py-2.5 text-xs font-mono tracking-wider uppercase select-none"
                 >
                   <span className="relative flex items-center gap-2">
                     <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#050816] opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#050816]"></span>
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0a0604] opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0a0604]"></span>
                     </span>
                     View Project Catalog
                   </span>
@@ -124,7 +130,7 @@ export const Home = () => {
             <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
               <FadeIn direction="up">
                 <div className="space-y-2">
-                  <span className="text-xs font-mono font-bold tracking-widest text-[#c084fc] uppercase">LABS &amp; EXPERIMENTS</span>
+                  <span className="text-xs font-mono font-bold tracking-widest text-[#ff8f4d] uppercase">LABS &amp; EXPERIMENTS</span>
                   <h2 className="text-3xl font-display font-bold text-white">Mini Projects</h2>
                 </div>
               </FadeIn>
@@ -133,12 +139,12 @@ export const Home = () => {
                 <Link
                   id="view-all-mini-projects-home"
                   to="/mini-projects"
-                  className="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#c084fc] text-[#050816] hover:bg-[#c084fc]/90 text-xs font-mono font-bold tracking-wider uppercase shadow-lg shadow-[#c084fc]/20 hover:scale-[1.02] active:scale-95 transition-all duration-300 select-none"
+                  className="group inline-flex items-center gap-2.5 btn-primary px-4 py-2.5 text-xs font-mono tracking-wider uppercase select-none"
                 >
                   <span className="relative flex items-center gap-2">
                     <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#050816] opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#050816]"></span>
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0a0604] opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0a0604]"></span>
                     </span>
                     View Mini Projects
                   </span>

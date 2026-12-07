@@ -16,15 +16,15 @@ const getPlatformIcon = (platform: PlatformType) => {
 
 export const MajorProjectCard = ({ project, idx }: MajorProjectCardProps) => {
   const gradientClass = idx % 4 === 0
-    ? 'from-blue-500/25 via-purple-500/15 to-pink-500/25 hover:from-blue-500/40 hover:to-pink-500/40 border-blue-400/20 hover:border-blue-400/50 shadow-blue-500/10'
+    ? 'from-orange-500/25 via-amber-500/15 to-red-500/25 hover:from-orange-500/40 hover:to-red-500/40 border-orange-400/20 hover:border-orange-400/50 shadow-orange-500/10'
     : idx % 4 === 1
-      ? 'from-emerald-500/25 via-teal-500/15 to-cyan-500/25 hover:from-emerald-500/40 hover:to-cyan-500/40 border-emerald-400/20 hover:border-emerald-400/50 shadow-emerald-500/10'
+      ? 'from-orange-500/25 via-amber-500/15 to-yellow-500/25 hover:from-orange-500/40 hover:to-yellow-500/40 border-orange-400/20 hover:border-orange-400/50 shadow-orange-500/10'
       : idx % 4 === 2
         ? 'from-orange-500/25 via-amber-500/15 to-red-500/25 hover:from-orange-500/40 hover:to-red-500/40 border-orange-400/20 hover:border-orange-400/50 shadow-orange-500/10'
-        : 'from-indigo-500/25 via-violet-500/15 to-fuchsia-500/25 hover:from-indigo-500/40 hover:to-fuchsia-500/40 border-indigo-400/20 hover:border-indigo-400/50 shadow-indigo-500/10';
+        : 'from-amber-500/25 via-amber-500/15 to-red-500/25 hover:from-amber-500/40 hover:to-red-500/40 border-amber-400/20 hover:border-amber-400/50 shadow-amber-500/10';
 
   return (
-    <div className={`glass-panel rounded-2xl overflow-hidden flex flex-col h-full hover:scale-[1.01] transition-all duration-300 group relative border bg-gradient-to-br ${gradientClass}`}>
+    <div className={`glass-panel spotlight rounded-2xl overflow-hidden flex flex-col h-full hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-orange-500/20 transition-all duration-300 group relative border bg-gradient-to-br ${gradientClass}`}>
 
       {/* Entire Card Clickable Overlay */}
       <Link

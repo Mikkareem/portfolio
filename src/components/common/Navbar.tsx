@@ -14,7 +14,7 @@ export const Navbar = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -35,21 +35,25 @@ export const Navbar = () => {
   return (
     <nav
       id="main-nav"
-      className={`fixed top-0 left-0 right-0 z-50 h-16 transition-all duration-300 ${
-        scrolled || isOpen ? 'glass-nav backdrop-blur-md shadow-lg shadow-black/10' : 'bg-transparent'
+      className={`fixed left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled || isOpen ? 'top-3 h-14' : 'top-0 h-16'
       }`}
     >
-      <div className="max-w-7xl mx-auto w-full h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className={`mx-auto h-full flex items-center justify-between transition-all duration-500 ${
+        scrolled || isOpen
+          ? 'max-w-6xl px-4 sm:px-6 rounded-full glass-nav border border-white/10 shadow-xl shadow-orange-500/10 w-[calc(100%-1.5rem)]'
+          : 'max-w-7xl px-4 sm:px-6 lg:px-8 w-full'
+      }`}>
           {/* Logo / Brand Name styled exactly as Immersive UI */}
           <Link
             id="brand-logo"
             to="/"
             className="flex items-center gap-3 text-[#f8fafc] font-sans font-semibold tracking-tight text-base group whitespace-nowrap"
           >
-            <div className="w-8 h-8 rounded bg-gradient-to-br from-[#38bdf8] to-[#8b5cf6] flex items-center justify-center font-bold text-white text-xs glow-blue select-none leading-none shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#ff4d00] to-[#ffb020] flex items-center justify-center font-bold text-[#0a0604] text-xs glow-primary group-hover:rotate-[-8deg] group-hover:scale-110 transition-transform duration-300 select-none leading-none shrink-0">
               MIK
             </div>
-            <span className="font-semibold tracking-tight text-white group-hover:text-[#38bdf8] transition-colors">
+            <span className="font-semibold tracking-tight text-white group-hover:text-[#ff6b1a] transition-colors">
               Irsath Kareem
             </span>
           </Link>
@@ -75,14 +79,14 @@ export const Navbar = () => {
                 >
                   <span>{link.name}</span>
                   {link.count !== undefined && (
-                    <span className="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none rounded-full bg-brand-secondary text-white shadow-[0_0_10px_rgba(139,92,246,0.5)]">
+                    <span className="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none rounded-full bg-brand-primary/20 text-brand-primary border border-brand-primary/30">
                       {link.count}
                     </span>
                   )}
                   {isActive && (
                     <motion.span
                       layoutId="active-indicator"
-                      className="absolute bottom-0 left-3 right-3 h-[2px] bg-brand-primary rounded-full"
+                      className="absolute bottom-0 left-3 right-3 h-[2px] bg-gradient-to-r from-[#ff4d00] to-[#ffb020] rounded-full shadow-[0_0_8px_rgba(255,107,26,.9)]"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -148,7 +152,7 @@ export const Navbar = () => {
                   >
                     <span>{link.name}</span>
                     {link.count !== undefined && (
-                      <span className="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none rounded-full bg-brand-secondary text-white shadow-[0_0_10px_rgba(139,92,246,0.5)]">
+                      <span className="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none rounded-full bg-brand-primary/20 text-brand-primary border border-brand-primary/30">
                         {link.count}
                       </span>
                     )}
@@ -160,7 +164,7 @@ export const Navbar = () => {
                   id="mobile-nav-resume"
                   to="/contact"
                   onClick={() => setIsOpen(false)}
-                  className="w-full text-center flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-primary text-black font-semibold uppercase tracking-widest text-xs hover:bg-brand-primary/95 transition-all"
+                  className="w-full text-center flex items-center justify-center gap-2 px-5 py-3 rounded-xl btn-primary justify-center font-semibold uppercase tracking-widest text-xs"
                 >
                   Get In Touch
                   <ArrowUpRight className="w-4 h-4" />

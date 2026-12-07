@@ -30,7 +30,7 @@ export const Blogs = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-4">
             <FadeIn direction="up">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#38bdf8] uppercase font-display">TECHNICAL ARTICLES</span>
+              <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b1a] uppercase font-display">TECHNICAL ARTICLES</span>
               <h1 className="text-4xl font-display font-extrabold tracking-tight text-white sm:text-5xl">Insights & <span className="text-gradient">Blueprints</span></h1>
             </FadeIn>
             <FadeIn direction="up" delay={0.15}>
@@ -49,8 +49,8 @@ export const Blogs = () => {
                   id={`blog-tab-${tab}`}
                   onClick={() => setActiveTab(tab)}
                   className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all duration-300 ${activeTab === tab
-                    ? 'bg-[#38bdf8] text-[#050816] glow-blue'
-                    : 'text-[#94a3b8] hover:text-white'
+                    ? 'bg-[#ff6b1a] text-[#0a0604] glow-blue'
+                    : 'text-[#b8a79a] hover:text-white'
                     }`}
                 >
                   {tab === 'internal' ? 'Internal' : tab === 'medium' ? 'Medium' : 'All'}
@@ -67,12 +67,12 @@ export const Blogs = () => {
               {filteredBlogs.map((blog, idx) => (
                 <StaggerItem key={blog.id}>
                   <div className={`glass-panel rounded-2xl overflow-hidden flex flex-col h-full hover:scale-[1.01] transition-all duration-300 group relative cursor-pointer border bg-gradient-to-br ${idx % 4 === 0
-                    ? 'from-blue-500/25 via-purple-500/15 to-pink-500/25 hover:from-blue-500/40 hover:to-pink-500/40 border-blue-400/20 hover:border-blue-400/50 shadow-blue-500/10'
+                    ? 'from-orange-500/25 via-amber-500/15 to-red-500/25 hover:from-orange-500/40 hover:to-red-500/40 border-orange-400/20 hover:border-orange-400/50 shadow-orange-500/10'
                     : idx % 4 === 1
-                      ? 'from-emerald-500/25 via-teal-500/15 to-cyan-500/25 hover:from-emerald-500/40 hover:to-cyan-500/40 border-emerald-400/20 hover:border-emerald-400/50 shadow-emerald-500/10'
+                      ? 'from-orange-500/25 via-amber-500/15 to-yellow-500/25 hover:from-orange-500/40 hover:to-yellow-500/40 border-orange-400/20 hover:border-orange-400/50 shadow-orange-500/10'
                       : idx % 4 === 2
                         ? 'from-orange-500/25 via-amber-500/15 to-red-500/25 hover:from-orange-500/40 hover:to-red-500/40 border-orange-400/20 hover:border-orange-400/50 shadow-orange-500/10'
-                        : 'from-indigo-500/25 via-violet-500/15 to-fuchsia-500/25 hover:from-indigo-500/40 hover:to-fuchsia-500/40 border-indigo-400/20 hover:border-indigo-400/50 shadow-indigo-500/10'
+                        : 'from-amber-500/25 via-amber-500/15 to-red-500/25 hover:from-amber-500/40 hover:to-red-500/40 border-amber-400/20 hover:border-amber-400/50 shadow-amber-500/10'
                     }`}>
 
                     {/* Entire Card Clickable Overlay */}

@@ -23,7 +23,7 @@ export const Skills = () => {
         {/* Page Header */}
         <div className="max-w-3xl space-y-4">
           <FadeIn direction="up">
-            <span className="text-xs font-mono font-bold tracking-widest text-[#38bdf8] uppercase">TECHNOLOGY INDEX</span>
+            <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b1a] uppercase">TECHNOLOGY INDEX</span>
             <h1 className="text-4xl font-display font-extrabold tracking-tight text-white sm:text-5xl">Skills & <span className="text-gradient">Capabilities</span></h1>
           </FadeIn>
           <FadeIn direction="up" delay={0.15}>
@@ -54,19 +54,19 @@ export const Skills = () => {
                       const getGradientClass = (cat: string) => {
                         switch (cat) {
                           case 'Frontend':
-                            return 'from-blue-500/25 via-purple-500/15 to-pink-500/25 hover:from-blue-500/40 hover:to-pink-500/40 border-blue-400/20 hover:border-blue-400/50 shadow-blue-500/10';
+                            return 'from-orange-500/25 via-amber-500/15 to-red-500/25 hover:from-orange-500/40 hover:to-red-500/40 border-orange-400/20 hover:border-orange-400/50 shadow-orange-500/10';
                           case 'Backend':
-                            return 'from-emerald-500/25 via-teal-500/15 to-cyan-500/25 hover:from-emerald-500/40 hover:to-cyan-500/40 border-emerald-400/20 hover:border-emerald-400/50 shadow-emerald-500/10';
+                            return 'from-orange-500/25 via-amber-500/15 to-yellow-500/25 hover:from-orange-500/40 hover:to-yellow-500/40 border-orange-400/20 hover:border-orange-400/50 shadow-orange-500/10';
                           case 'DevOps':
                             return 'from-orange-500/25 via-amber-500/15 to-red-500/25 hover:from-orange-500/40 hover:to-red-500/40 border-orange-400/20 hover:border-orange-400/50 shadow-orange-500/10';
                           case 'Mobile':
-                            return 'from-indigo-500/25 via-violet-500/15 to-fuchsia-500/25 hover:from-indigo-500/40 hover:to-fuchsia-500/40 border-indigo-400/20 hover:border-indigo-400/50 shadow-indigo-500/10';
+                            return 'from-amber-500/25 via-amber-500/15 to-red-500/25 hover:from-amber-500/40 hover:to-red-500/40 border-amber-400/20 hover:border-amber-400/50 shadow-amber-500/10';
                           case 'Cloud':
-                            return 'from-sky-500/25 via-cyan-500/15 to-blue-500/25 hover:from-sky-500/40 hover:to-blue-500/40 border-sky-400/20 hover:border-blue-400/50 shadow-sky-500/10';
+                            return 'from-orange-500/25 via-yellow-500/15 to-orange-500/25 hover:from-orange-500/40 hover:to-orange-500/40 border-orange-400/20 hover:border-orange-400/50 shadow-orange-500/10';
                           case 'Testing':
                             return 'from-yellow-500/25 via-amber-500/15 to-orange-500/25 hover:from-yellow-500/40 hover:to-orange-500/40 border-yellow-400/20 hover:border-yellow-400/50 shadow-yellow-500/10';
                           case 'Spring':
-                            return 'from-green-500/25 via-emerald-500/15 to-lime-500/25 hover:from-green-500/40 hover:to-lime-500/40 border-green-400/20 hover:border-green-400/50 shadow-green-500/10';
+                            return 'from-green-500/25 via-orange-500/15 to-lime-500/25 hover:from-green-500/40 hover:to-lime-500/40 border-green-400/20 hover:border-green-400/50 shadow-green-500/10';
                           default:
                             return 'from-white/[0.08] to-white/[0.02] hover:from-brand-primary/20 hover:to-brand-accent/10';
                         }
