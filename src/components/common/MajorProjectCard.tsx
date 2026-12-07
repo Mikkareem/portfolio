@@ -80,9 +80,13 @@ export const MajorProjectCard = ({ project, idx }: MajorProjectCardProps) => {
                 Source <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}
-            <span className="arrow-btn w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white">
+            <Link
+              to={`/project/${project.slug}`}
+              aria-label={`View details for ${project.name}`}
+              className="arrow-btn w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white"
+            >
               <ArrowRight className="w-4 h-4" />
-            </span>
+            </Link>
           </div>
         </div>
       </div>

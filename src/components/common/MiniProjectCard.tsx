@@ -101,9 +101,13 @@ export const MiniProjectCard = ({ project, idx }: MiniProjectCardProps) => {
               <ExternalLink className="w-4 h-4" />
             </a>
           )}
-          <span className="arrow-btn w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white">
+          <Link
+            to={`/mini-project/${project.slug}`}
+            aria-label={`View details for ${project.name}`}
+            className="arrow-btn w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white"
+          >
             <ArrowRight className="w-4 h-4" />
-          </span>
+          </Link>
         </div>
       </div>
     </div>
