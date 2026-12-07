@@ -1,10 +1,8 @@
 name: Draft Release (standalone app)
 
-# Every push to this branch builds a standalone copy of the app and attaches it to a DRAFT release.
-# Download the zip, unzip it, and double-click index.html — no server or `npm run dev` needed.
+# Run manually from the Actions tab (pick a branch). Builds a standalone copy of the app and attaches
+# it to a DRAFT release. Download the zip, unzip it, and double-click index.html — no server needed.
 on:
-  push:
-    branches: ["ccr-647683fd-31bg0c"]
   workflow_dispatch:
 
 permissions:
