@@ -135,8 +135,8 @@ export const ProjectDetailLayout = ({ project, slides, backTo, backLabel, basePa
                 <div className="flex gap-2 mb-3 overflow-x-auto no-scrollbar">
                   {tabs.map(t => (
                     <button key={t.id} onClick={() => setTab(t.id)}
-                      className={`relative shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${tab === t.id ? 'text-[#0a0604]' : 'text-text-muted hover:text-white'}`}>
-                      {tab === t.id && <motion.span layoutId="media-tab" className="absolute inset-0 rounded-full bg-gradient-to-r from-[#ff4d00] to-[#ffb020]" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+                      className={`relative shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${tab === t.id ? 'text-white' : 'text-text-muted hover:text-white'}`}>
+                      {tab === t.id && <motion.span layoutId="media-tab" className="absolute inset-0 rounded-full bg-gradient-to-r from-[#d63f00] to-[#ee5a0a]" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
                       <t.icon className="relative w-3.5 h-3.5" /><span className="relative">{t.label}</span>
                       <span className={`relative text-[10px] px-1.5 py-0.5 rounded-full ${tab === t.id ? 'bg-black/20' : 'bg-white/10'}`}>{t.count}</span>
                     </button>
@@ -155,11 +155,11 @@ export const ProjectDetailLayout = ({ project, slides, backTo, backLabel, basePa
                     {slides.length > 1 && (
                       <>
                         <button onClick={() => setSlide(p => (p - 1 + slides.length) % slides.length)} aria-label="Previous slide"
-                          className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/50 hover:bg-[#ff6b1a] hover:text-[#0a0604] border border-white/10 text-white opacity-0 group-hover:opacity-100 transition-all backdrop-blur-md">
+                          className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/50 hover:bg-[#d94700] hover:text-white border border-white/10 text-white opacity-0 group-hover:opacity-100 transition-all backdrop-blur-md">
                           <ChevronLeft className="w-5 h-5" />
                         </button>
                         <button onClick={() => setSlide(p => (p + 1) % slides.length)} aria-label="Next slide"
-                          className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/50 hover:bg-[#ff6b1a] hover:text-[#0a0604] border border-white/10 text-white opacity-0 group-hover:opacity-100 transition-all backdrop-blur-md">
+                          className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/50 hover:bg-[#d94700] hover:text-white border border-white/10 text-white opacity-0 group-hover:opacity-100 transition-all backdrop-blur-md">
                           <ChevronRight className="w-5 h-5" />
                         </button>
                         <span className="absolute top-4 right-4 font-mono text-[11px] text-white bg-black/60 backdrop-blur px-2.5 py-1 rounded-full border border-white/10">{slide + 1} / {slides.length}</span>

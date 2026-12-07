@@ -151,8 +151,8 @@ export const About = () => {
               <FadeIn key={area.title} direction="up" delay={idx * 0.1}>
                 <div className="pcard spotlight group p-6 sm:p-8 h-full flex flex-col gap-5">
                   <div className="flex items-start justify-between">
-                    <span className="w-12 h-12 rounded-xl bg-[#ff6b1a]/10 border border-[#ff6b1a]/25 flex items-center justify-center group-hover:bg-[#ff6b1a] transition-colors duration-300">
-                      <area.icon className="w-6 h-6 text-[#ff6b1a] group-hover:text-[#0a0604] transition-colors duration-300" />
+                    <span className="w-12 h-12 rounded-xl bg-[#ff6b1a]/10 border border-[#ff6b1a]/25 flex items-center justify-center group-hover:bg-[#d94700] transition-colors duration-300">
+                      <area.icon className="w-6 h-6 text-[#ff6b1a] group-hover:text-white transition-colors duration-300" />
                     </span>
                     <span className="font-mono text-4xl font-black text-white/[0.06] group-hover:text-[#ff6b1a]/25 transition-colors">{String(idx + 1).padStart(2, '0')}</span>
                   </div>

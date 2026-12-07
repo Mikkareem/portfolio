@@ -21,7 +21,7 @@ export const Footer = () => {
           {/* Brand/Logo column */}
           <div className="md:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-3 text-white font-sans font-semibold tracking-tight text-base group">
-              <div className="w-8 h-8 rounded bg-gradient-to-br from-[#ff6b1a] to-[#ffb020] flex items-center justify-center font-bold text-white text-xs glow-blue select-none leading-none shrink-0">
+              <div className="w-8 h-8 rounded bg-gradient-to-br from-[#d63f00] to-[#ee5a0a] flex items-center justify-center font-bold text-white text-xs glow-blue select-none leading-none shrink-0">
                 MIK
               </div>
               <span className="font-semibold tracking-tight text-white group-hover:text-[#ff6b1a] transition-colors">

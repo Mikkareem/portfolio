@@ -50,7 +50,7 @@ export const Navbar = () => {
             to="/"
             className="flex items-center gap-3 text-[#f8fafc] font-sans font-semibold tracking-tight text-base group whitespace-nowrap"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#ff4d00] to-[#ffb020] flex items-center justify-center font-bold text-[#0a0604] text-xs glow-primary group-hover:rotate-[-8deg] group-hover:scale-110 transition-transform duration-300 select-none leading-none shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#d63f00] to-[#ee5a0a] flex items-center justify-center font-bold text-white text-xs glow-primary group-hover:rotate-[-8deg] group-hover:scale-110 transition-transform duration-300 select-none leading-none shrink-0">
               MIK
             </div>
             <span className="font-semibold tracking-tight text-white group-hover:text-[#ff6b1a] transition-colors">
@@ -86,7 +86,7 @@ export const Navbar = () => {
                   {isActive && (
                     <motion.span
                       layoutId="active-indicator"
-                      className="absolute bottom-0 left-3 right-3 h-[2px] bg-gradient-to-r from-[#ff4d00] to-[#ffb020] rounded-full shadow-[0_0_8px_rgba(255,107,26,.9)]"
+                      className="absolute bottom-0 left-3 right-3 h-[2px] bg-gradient-to-r from-[#d63f00] to-[#ee5a0a] rounded-full shadow-[0_0_8px_rgba(255,107,26,.9)]"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
