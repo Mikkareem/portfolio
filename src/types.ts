@@ -27,7 +27,7 @@ export interface Skill {
 }
 
 export interface SkillGroup {
-  category: 'Frontend' | 'Backend' | 'DevOps' | 'Mobile' | 'Cloud' | 'Testing' | 'Spring';
+  category: string; // Any category name works — the Skills page builds its tabs and sections from the data
   skills: Skill[];
 }
 
