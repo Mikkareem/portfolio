@@ -42,7 +42,7 @@ export const BlogCard = ({ blog, idx }: BlogCardProps) => {
             loading="lazy"
             className="w-full h-full object-cover group-hover:scale-110 group-hover:rotate-[0.6deg] transition-transform duration-700 ease-out"
           />
-          <span className="absolute top-3 left-3 z-20 font-mono text-[11px] font-bold tracking-widest text-[#0a0604] bg-[#ff6b1a] px-2 py-1 rounded-md">
+          <span className="absolute top-3 left-3 z-20 font-mono text-[11px] font-bold tracking-widest text-white bg-[#ff6b1a] px-2 py-1 rounded-md">
             {String(idx + 1).padStart(2, '0')}
           </span>
           <span className="absolute top-3 right-3 z-20 bg-black/60 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-full text-[10px] font-mono tracking-widest uppercase text-[#ff8f4d] font-semibold">

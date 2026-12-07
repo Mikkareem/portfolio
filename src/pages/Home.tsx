@@ -67,8 +67,8 @@ export const Home = () => {
               >
                 <span className="relative flex items-center gap-2">
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0a0604] opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0a0604]"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
                   </span>
                   Want Full Insights?
                 </span>
@@ -106,8 +106,8 @@ export const Home = () => {
                 >
                   <span className="relative flex items-center gap-2">
                     <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0a0604] opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0a0604]"></span>
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
                     </span>
                     View Project Catalog
                   </span>
@@ -143,8 +143,8 @@ export const Home = () => {
                 >
                   <span className="relative flex items-center gap-2">
                     <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0a0604] opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0a0604]"></span>
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
                     </span>
                     View Mini Projects
                   </span>

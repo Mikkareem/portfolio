@@ -147,7 +147,7 @@ export const BlogDetail = () => {
                   <Link
                     id="sidebar-blog-contact"
                     to="/contact"
-                    className="inline-block w-full py-2 bg-brand-primary text-black font-semibold uppercase tracking-wider text-xs rounded-xl hover:bg-brand-primary/95 transition-all font-sans"
+                    className="inline-block w-full py-2 bg-[#d94700] text-white font-semibold uppercase tracking-wider text-xs rounded-xl hover:bg-brand-primary/95 transition-all font-sans"
                   >
                     Send Message
                   </Link>

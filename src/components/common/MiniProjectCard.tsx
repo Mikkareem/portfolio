@@ -55,7 +55,7 @@ export const MiniProjectCard = ({ project, idx }: MiniProjectCardProps) => {
 
       <div className="flex items-center justify-between relative z-20">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="font-mono text-[11px] font-bold text-[#0a0604] bg-[#ff6b1a] px-1.5 py-0.5 rounded">
+          <span className="font-mono text-[11px] font-bold text-white bg-[#ff6b1a] px-1.5 py-0.5 rounded">
             {String(idx + 1).padStart(2, '0')}
           </span>
           {project.tags.map((tag, i) => (

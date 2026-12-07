@@ -97,7 +97,7 @@ export const Contact = () => {
                         onClick={() => setTopic(t)}
                         className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
                           topic === t
-                            ? 'bg-gradient-to-r from-[#ff4d00] to-[#ffb020] text-[#0a0604] border-transparent shadow-[0_0_16px_rgba(255,107,26,.45)]'
+                            ? 'bg-gradient-to-r from-[#d63f00] to-[#ee5a0a] text-white border-transparent shadow-[0_0_16px_rgba(255,107,26,.45)]'
                             : 'text-text-muted border-white/10 hover:border-[#ff6b1a]/50 hover:text-white'
                         }`}
                       >
@@ -174,8 +174,8 @@ export const Contact = () => {
                     className="pcard spotlight group block p-5 h-full"
                   >
                     <div className="flex items-start justify-between">
-                      <span className="w-11 h-11 rounded-xl bg-[#ff6b1a]/10 border border-[#ff6b1a]/25 flex items-center justify-center group-hover:bg-[#ff6b1a] transition-colors duration-300">
-                        <s.icon className="w-5 h-5 text-[#ff6b1a] group-hover:text-[#0a0604] transition-colors duration-300" />
+                      <span className="w-11 h-11 rounded-xl bg-[#ff6b1a]/10 border border-[#ff6b1a]/25 flex items-center justify-center group-hover:bg-[#d94700] transition-colors duration-300">
+                        <s.icon className="w-5 h-5 text-[#ff6b1a] group-hover:text-white transition-colors duration-300" />
                       </span>
                       <ArrowUpRight className="w-4 h-4 text-text-muted group-hover:text-[#ff6b1a] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                     </div>

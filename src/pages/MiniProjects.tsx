@@ -57,7 +57,7 @@ export const MiniProjects = () => {
                       id={`filter-${tab}`}
                       onClick={() => setFilter(tab)}
                       className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all duration-300 flex items-center gap-1.5 ${filter === tab
-                        ? 'bg-[#ff6b1a] text-[#0a0604] glow-blue'
+                        ? 'bg-[#d94700] text-white glow-blue'
                         : 'text-[#b8a79a] hover:text-white'
                         }`}
                     >

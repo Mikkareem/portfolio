@@ -47,7 +47,7 @@ export const Blogs = () => {
                   id={`blog-tab-${tab}`}
                   onClick={() => setActiveTab(tab)}
                   className={`px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all duration-300 ${activeTab === tab
-                    ? 'bg-[#ff6b1a] text-[#0a0604] glow-blue'
+                    ? 'bg-[#d94700] text-white glow-blue'
                     : 'text-[#b8a79a] hover:text-white'
                     }`}
                 >

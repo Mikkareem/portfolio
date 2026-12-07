@@ -249,7 +249,7 @@ body {
 /* Buttons */
 .btn-primary {
   position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: .5rem;
-  background: linear-gradient(135deg, #ff4d00, #ff8a1a); color: #0a0604; font-weight: 700;
+  background: linear-gradient(135deg, #d63f00, #ee5a0a); color: #fff; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.3);
   border-radius: 9999px; box-shadow: 0 10px 30px -8px rgba(255,107,26,.6);
   transition: transform .25s ease, box-shadow .25s ease;
 }
@@ -305,7 +305,7 @@ body {
   mix-blend-mode: normal;
 }
 .pcard .arrow-btn { transition: all .3s ease; }
-.pcard:hover .arrow-btn { background: #ff6b1a; color: #0a0604; border-color: #ff6b1a; transform: rotate(-45deg) scale(1.08); }
+.pcard:hover .arrow-btn { background: #d94700; color: #fff; border-color: #d94700; transform: rotate(-45deg) scale(1.08); }
 .chip { font-family: var(--font-mono); font-size: 11px; padding: .2rem .55rem; border-radius: .4rem; color: #ffb27a;
   background: rgba(255,107,26,.08); border: 1px solid rgba(255,107,26,.18); transition: all .2s; }
 .pcard:hover .chip { background: rgba(255,107,26,.14); border-color: rgba(255,107,26,.35); }

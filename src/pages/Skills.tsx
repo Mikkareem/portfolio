@@ -116,11 +116,11 @@ export const Skills = () => {
                       key={cat}
                       id={`skill-tab-${cat.toLowerCase()}`}
                       onClick={() => setActive(cat)}
-                      className={`relative shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${isActive ? 'text-[#0a0604]' : 'text-text-muted hover:text-white'}`}
+                      className={`relative shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${isActive ? 'text-white' : 'text-text-muted hover:text-white'}`}
                     >
                       {isActive && (
                         <motion.span layoutId="skill-tab-pill" transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-gradient-to-r from-[#ff4d00] to-[#ffb020] shadow-[0_0_18px_rgba(255,107,26,.5)]" />
+                          className="absolute inset-0 rounded-full bg-gradient-to-r from-[#d63f00] to-[#ee5a0a] shadow-[0_0_18px_rgba(255,107,26,.5)]" />
                       )}
                       <span className="relative">{cat}</span>
                       <span className={`relative text-[10px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-black/20' : 'bg-white/10'}`}>{count}</span>
@@ -158,8 +158,8 @@ export const Skills = () => {
                   {/* Category header */}
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
-                      <span className="w-11 h-11 rounded-xl bg-[#ff6b1a]/10 border border-[#ff6b1a]/25 flex items-center justify-center group-hover/section:bg-[#ff6b1a] transition-colors duration-300">
-                        {getIcon(CATEGORY_ICONS[group.category] ?? 'Sparkles', 'w-5 h-5 text-[#ff6b1a] group-hover/section:text-[#0a0604] transition-colors duration-300')}
+                      <span className="w-11 h-11 rounded-xl bg-[#ff6b1a]/10 border border-[#ff6b1a]/25 flex items-center justify-center group-hover/section:bg-[#d94700] transition-colors duration-300">
+                        {getIcon(CATEGORY_ICONS[group.category] ?? 'Sparkles', 'w-5 h-5 text-[#ff6b1a] group-hover/section:text-white transition-colors duration-300')}
                       </span>
                       <span className="font-mono text-xs font-bold text-[#ff6b1a]">{String(gi + 1).padStart(2, '0')}</span>
                     </div>
