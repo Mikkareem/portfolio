@@ -280,3 +280,32 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Project cards ---------- */
+.pcard {
+  position: relative; border-radius: 1.25rem; background: linear-gradient(160deg, #1a110b 0%, #110b07 100%);
+  transform-style: preserve-3d; transition: transform .25s ease-out, box-shadow .4s ease;
+  box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 20px 40px -24px rgba(0,0,0,.8);
+}
+.pcard:hover { box-shadow: 0 30px 70px -20px rgba(255,107,26,.35), 0 0 0 1px rgba(255,107,26,.25); }
+/* rotating conic gradient border, visible on hover */
+.pcard::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--a, 0deg), transparent 0 60%, #ff4d00, #ffb020, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity .4s; animation: spin-angle 4s linear infinite;
+}
+.pcard:hover::after { opacity: 1; }
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes spin-angle { to { --a: 360deg; } }
+.pcard-media::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, #110b07 0%, rgba(17,11,7,.1) 55%), linear-gradient(135deg, rgba(255,107,26,.22), transparent 55%);
+  mix-blend-mode: normal;
+}
+.pcard .arrow-btn { transition: all .3s ease; }
+.pcard:hover .arrow-btn { background: #ff6b1a; color: #0a0604; border-color: #ff6b1a; transform: rotate(-45deg) scale(1.08); }
+.chip { font-family: var(--font-mono); font-size: 11px; padding: .2rem .55rem; border-radius: .4rem; color: #ffb27a;
+  background: rgba(255,107,26,.08); border: 1px solid rgba(255,107,26,.18); transition: all .2s; }
+.pcard:hover .chip { background: rgba(255,107,26,.14); border-color: rgba(255,107,26,.35); }
