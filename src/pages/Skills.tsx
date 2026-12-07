@@ -4,6 +4,7 @@ import * as Icons from 'lucide-react';
 import { Search, X } from 'lucide-react';
 import { portfolioRepository } from '../data/repositories/portfolioRepository';
 import { FadeIn } from '../components/animations/FadeIn';
+import { AIShowcase } from '../components/skills/AIShowcase';
 import { EmptyState } from '../components/common/EmptyState';
 
 /**
@@ -77,6 +78,9 @@ export const Skills = () => {
             </div>
           </FadeIn>
         </div>
+
+        {/* AI tools — 3D showcase */}
+        <AIShowcase />
 
         {/* Controls: search + category tabs (generated from data) */}
         <motion.div
