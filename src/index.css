@@ -309,3 +309,4 @@ body {
 .chip { font-family: var(--font-mono); font-size: 11px; padding: .2rem .55rem; border-radius: .4rem; color: #ffb27a;
   background: rgba(255,107,26,.08); border: 1px solid rgba(255,107,26,.18); transition: all .2s; }
 .pcard:hover .chip { background: rgba(255,107,26,.14); border-color: rgba(255,107,26,.35); }
+.pcard:hover .arrow-btn.no-rotate { transform: scale(1.08); }
