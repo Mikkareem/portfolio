@@ -12,31 +12,33 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@google/genai": "^2.4.0",
-    "@tailwindcss/vite": "^4.1.14",
+    "@google/genai": "^3.8.0",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/prismjs": "^1.26.6",
-    "@vitejs/plugin-react": "^5.0.4",
-    "dotenv": "^17.2.3",
-    "express": "^4.21.2",
-    "lucide-react": "^0.546.0",
-    "motion": "^12.23.24",
-    "p5": "^2.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "p5": "^2.4.0",
     "prismjs": "^1.30.0",
-    "react": "^19.0.1",
-    "react-dom": "^19.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
-    "react-router-dom": "^7.17.0",
-    "vite": "^6.2.3"
+    "react-router-dom": "^7.18.7",
+    "vite": "^8.4.1"
   },
   "devDependencies": {
-    "@types/express": "^4.17.21",
-    "@types/node": "^22.14.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
     "@types/p5": "^1.7.7",
-    "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
-    "tailwindcss": "^4.1.14",
-    "tsx": "^4.21.0",
-    "typescript": "~5.8.2",
-    "vite": "^6.2.3"
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.1",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.1"
   }
 }

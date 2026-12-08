@@ -14,13 +14,14 @@ export default defineConfig(({mode}) => {
       ? {
           outDir: 'dist-standalone',
           cssCodeSplit: false,
+          assetsInlineLimit: 100_000, // inline imported assets (e.g. the Antigravity SVG) so nothing is left in assets/
           rollupOptions: {output: {inlineDynamicImports: true}},
         }
       : undefined,
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, ArrowRight, ExternalLink, Activity, Layers, ChevronLeft, ChevronRight, Loader2, Play, Image as ImageIcon, Youtube } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink, Activity, Layers, ChevronLeft, ChevronRight, Loader2, Play, Image as ImageIcon, Video } from 'lucide-react';
 import { Project } from '../../types';
 import { FadeIn } from '../animations/FadeIn';
 import { MarkdownRenderer } from './MarkdownRenderer';
@@ -32,7 +32,7 @@ export const ProjectDetailLayout = ({ project, slides, backTo, backLabel, basePa
   const tabs = ([
     slides.length > 0 && { id: 'images' as const, label: 'Screenshots', count: slides.length, icon: ImageIcon },
     videos.length > 0 && { id: 'videos' as const, label: 'Demos', count: videos.length, icon: Play },
-    youtubeVideos.length > 0 && { id: 'youtube' as const, label: 'YouTube', count: youtubeVideos.length, icon: Youtube },
+    youtubeVideos.length > 0 && { id: 'youtube' as const, label: 'YouTube', count: youtubeVideos.length, icon: Video },
   ].filter(Boolean)) as { id: MediaTab; label: string; count: number; icon: any }[];
 
   const [tab, setTab] = useState<MediaTab>(tabs[0]?.id ?? 'images');

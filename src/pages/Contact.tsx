@@ -1,8 +1,9 @@
 import { FormEvent, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mail, Send, Copy, Check, Github, Linkedin, BookOpen, ArrowUpRight, Building2, Clock, MapPin } from 'lucide-react';
+import { Mail, Send, Copy, Check, BookOpen, ArrowUpRight, Building2, Clock, MapPin } from 'lucide-react';
 import { portfolioRepository } from '../data/repositories/portfolioRepository';
 import { FadeIn } from '../components/animations/FadeIn';
+import { GithubIcon, LinkedinIcon } from '../components/common/BrandIcons';
 
 const inputCls =
   'w-full bg-black/30 border border-white/10 focus:border-[#ff6b1a]/60 focus:ring-2 focus:ring-[#ff6b1a]/20 outline-none rounded-xl px-4 py-3 text-sm text-white placeholder:text-text-muted transition';
@@ -40,9 +41,9 @@ export const Contact = () => {
   };
 
   const socials = [
-    { id: 'social-github-contact', label: 'GitHub', handle: 'Mikkareem', href: profile.socials.github, icon: Github },
+    { id: 'social-github-contact', label: 'GitHub', handle: 'Mikkareem', href: profile.socials.github, icon: GithubIcon },
     { id: 'social-github-org-contact', label: 'GitHub Org', handle: 'Techullurgy', href: 'https://github.com/Techullurgy', icon: Building2 },
-    { id: 'social-linkedin-contact', label: 'LinkedIn', handle: 'mikkareem', href: profile.socials.linkedin, icon: Linkedin },
+    { id: 'social-linkedin-contact', label: 'LinkedIn', handle: 'mikkareem', href: profile.socials.linkedin, icon: LinkedinIcon },
     { id: 'social-medium-contact', label: 'Medium', handle: profile.socials.medium.split('medium.com/')[1] || '@irsathkareem', href: profile.socials.medium, icon: BookOpen },
   ];
 

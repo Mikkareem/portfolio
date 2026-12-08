@@ -22,7 +22,8 @@ export const BlogDetail = () => {
   }
 
   // Generate Table of Contents by parsing markdown headers dynamically
-  const tocHeaders = blog.content
+  const content = blog.content ?? '';
+  const tocHeaders = content
     .split('\n')
     .filter(line => line.startsWith('## ') || line.startsWith('### '))
     .map(line => {
@@ -99,7 +100,7 @@ export const BlogDetail = () => {
                 </div>
 
                 {/* Render via MarkdownRenderer */}
-                <MarkdownRenderer content={blog.content} />
+                <MarkdownRenderer content={content} />
               </div>
             </FadeIn>
           </div>
