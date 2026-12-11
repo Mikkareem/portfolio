@@ -1,12 +1,17 @@
 name: Draft Release (standalone app)
 
-# Run manually from the Actions tab (pick a branch). Builds a standalone copy of the app and attaches
-# it to a DRAFT release. Download the zip, unzip it, and double-click index.html — no server needed.
+# Run manually from the Actions tab (pick a branch). CI gate first (type-check + builds), then ONE draft
+# release per branch named "Draft: <branch>" holding the standalone web build. Re-running on the same
+# branch replaces that branch's draft, so there is always exactly one.
+#
+# This repo is a web app, so the only applicable asset is the standalone web build: download the zip,
+# unzip it, and double-click index.html (no server needed). There are no Android/iOS/desktop/server
+# artifacts to attach here.
 on:
   workflow_dispatch:
 
 permissions:
-  contents: write # needed to create releases
+  contents: write # needed to create/delete releases
 
 concurrency:
   group: draft-release-${{ github.ref }}
@@ -28,6 +33,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # CI gate: nothing is released unless all of these pass
+      - name: Type-check
+        run: npm run lint
+
+      - name: Build (GitHub Pages)
+        run: npm run build
+
       - name: Build standalone app
         run: npm run build:standalone
 
@@ -41,25 +53,48 @@ jobs:
           echo "zip=${NAME}.zip" >> "$GITHUB_OUTPUT"
           echo "short_sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
 
-      - name: Create draft release
+      - name: Replace this branch's draft release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: preview-${{ github.run_number }}
+          BRANCH: ${{ github.ref_name }}
           ZIP: ${{ steps.pkg.outputs.zip }}
           SHORT_SHA: ${{ steps.pkg.outputs.short_sha }}
         run: |
+          set -euo pipefail
+          SLUG="${BRANCH//\//-}"
+          TAG="draft-${SLUG}"
+          TITLE="Draft: ${BRANCH}"
+
+          # Remove this branch's existing draft(s), plus drafts from the older "Preview #N" naming
+          # of this same workflow, so exactly one remains.
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+            | jq -r --arg t "$TITLE" '.[] | select(.draft and (.name == $t or (.name | test("^Preview #[0-9]+ \\(")))) | .id' \
+            | while read -r id; do
+                echo "Deleting old draft release $id"
+                gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/${id}"
+              done
+
           cat > notes.md <<EOF
-          Standalone preview build of the portfolio from commit \`${SHORT_SHA}\` on \`${GITHUB_REF_NAME}\`.
+          Standalone web build of the portfolio from commit \`${SHORT_SHA}\` on branch \`${BRANCH}\`.
 
           ## How to view
           1. Download \`${ZIP}\` below and unzip it.
-          2. Double-click \`index.html\` (it opens in your browser — no server or install needed).
+          2. Double-click \`index.html\` (it opens in your browser, no server or install needed).
 
           Notes: an internet connection is needed for fonts and the remote demo videos/images.
+          This app is web-only, so there are no APK / iOS / desktop / server assets.
           EOF
 
           gh release create "$TAG" "$ZIP" \
             --draft \
             --target "$GITHUB_SHA" \
-            --title "Preview #${{ github.run_number }} (${SHORT_SHA})" \
+            --title "$TITLE" \
             --notes-file notes.md
+
+          # Verify: exactly one draft for this branch, and it has the asset
+          COUNT=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+            | jq --arg t "$TITLE" '[.[] | select(.draft and .name == $t)] | length')
+          ASSETS=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+            | jq --arg t "$TITLE" '[.[] | select(.draft and .name == $t) | .assets | length] | add')
+          echo "Drafts named '${TITLE}': ${COUNT}; assets: ${ASSETS}"
+          [ "$COUNT" = "1" ] && [ "${ASSETS:-0}" -ge 1 ]
